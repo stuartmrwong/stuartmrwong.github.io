@@ -6,7 +6,7 @@
   let data, month = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
 
   const label = (h) => h.label || h.short;
-  const chip = (h, cls) => `<span class="chip ${cls}" style="--c:${h.color}">${label(h)}</span>`;
+  const chip = (h, cls) => `<span class="chip ${cls}" style="--c:${h.color}">${h.short}</span>`;
 
   function draw() {
     const picks = HABITS.filter((h) => selected.has(h.name));
@@ -27,7 +27,7 @@
       const logged = data.log[key];
       const counts = first && key >= first && (key < today || logged);
       const done = logged || [];
-      const perfect = HABITS.every((h) => done.includes(h.name));
+      const perfect = HABITS.every((h) => !applies(h.name, key) || done.includes(h.name));
       let cls = perfect ? "perfect" : "", body = "";
       if (counts) {
         tracked.push(done);
@@ -36,13 +36,13 @@
           const hits = picks.filter((h) => done.includes(h.name)).length;
           if (hits === picks.length) together++;
           if (!perfect) cls = hits === picks.length ? "all" : hits ? "some" : "";
-          body = picks.map((h) => chip(h, done.includes(h.name) ? "on" : "off")).join("");
+          body = picks.filter((h) => applies(h.name, key)).map((h) => chip(h, done.includes(h.name) ? "on" : "off")).join("");
         } else {
           body = HABITS.filter((h) => done.includes(h.name)).map((h) => chip(h, "on")).join("");
         }
       }
       cells += `<div class="day ${cls}"><div class="day-head"><b>${n}</b><span>${counts ? `${data.days[key] || 0} pts` : ""}</span></div>` +
-        `${perfect ? '<div class="star">★ ALL DONE</div>' : ""}${body}</div>`;
+        `${perfect ? '<div class="star">★ ALL DONE</div>' : ""}${applies("Moved the car", key) ? '<div class="car">🚗 Move car tonight</div>' : ""}${body}</div>`;
     }
     el("cal-grid").innerHTML = cells;
 
@@ -51,7 +51,12 @@
       : `★ Perfect days this month: ${perfectDays}. Click one or more habits to filter.`;
 
     el("cal-pies").innerHTML = "<strong>Completion rate</strong>" + (picks.length ? picks : HABITS).map((h) => {
-      const pct = tracked.length ? Math.round((tracked.filter((d) => d.includes(h.name)).length / tracked.length) * 100) : 0;
+      const days = [];
+      for (let n = 1; n <= length; n++) {
+        const k = iso(new Date(month.getFullYear(), month.getMonth(), n));
+        if (first && k >= first && (k < today || data.log[k]) && applies(h.name, k)) days.push(data.log[k] || []);
+      }
+      const pct = days.length ? Math.round((days.filter((d) => d.includes(h.name)).length / days.length) * 100) : 0;
       return `<div class="pie-row"><span class="pie" style="background:conic-gradient(${h.color} ${pct}%, #293241 0)"></span><span>${label(h)} <b>${pct}%</b></span></div>`;
     }).join("");
   }

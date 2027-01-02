@@ -8,13 +8,15 @@ FOLDER = Path(__file__).resolve().parent
 DATA = FOLDER / "data.json"
 HABITS = ["Brushed teeth (AM)", "Brushed teeth (PM)", "Did PT", "Exercised", "Ate a vegetable",
           "Ate a fruit", "Ate a whole grain", "Ate a nut", "Ate a bean",
-          "Ate a berry", "Studied Japanese"]
-GROUPS = {"Body": HABITS[:4], "Food": HABITS[4:10], "Mind": HABITS[10:]}
+          "Ate a berry", "Studied Japanese",
+          "Took vitamins", "Moved the car"]
+GROUPS = {"Body": HABITS[:4] + HABITS[11:], "Food": HABITS[4:10], "Mind": HABITS[10:]}
 CUES = dict(zip(HABITS, [
     "after I get out of bed", "after dinner", "whenever I'm in the kitchen",
     "after I change out of work clothes", "with lunch", "with breakfast",
     "at breakfast", "as an afternoon snack", "with dinner",
-    "with yogurt or cereal", "with my morning coffee"]))
+    "with yogurt or cereal", "with my morning coffee",
+    "with breakfast", "Wednesday night before street cleaning"]))
 LABELS = {"Did PT": "Did Physical Therapy", "Exercised": "Exercise or Rest"}
 PRIZES = {"Small toy": 100, "Video game": 200, "Large toy": 500, "New PC": 3000}
 ALL_BONUS = 10
@@ -64,6 +66,13 @@ def sync_anki(data):
                 done.append("Studied Japanese")
     return "Anki stats refreshed."
 
+def applies(habit, day):
+    """The car only counts the night before the 2nd or 4th Thursday; vitamins start 2027."""
+    if habit == "Moved the car":
+        t = date.fromisoformat(day) + timedelta(1)
+        return t.weekday() == 3 and (8 <= t.day <= 14 or 22 <= t.day <= 28)
+    return habit != "Took vitamins" or day >= "2027-01-01"
+
 def load():
     data = json.loads(DATA.read_text(encoding="utf-8")) if DATA.exists() else {}
     if "log" not in data:  # first run: replaces the sample data
@@ -72,7 +81,12 @@ def load():
 
 def summarize(data):
     log = data["log"]
-    days = {d: sum(0.5 if x in GROUPS["Food"] else 1 for x in h) + (ALL_BONUS if len(h) == len(HABITS) else 0) for d, h in log.items()}
+    days = {}
+    for d, h in log.items():
+        needed = [x for x in HABITS if applies(x, d)]
+        days[d] = sum(2 if x == "Moved the car" else 0.5 if x in GROUPS["Food"] else 1 for x in h if x in needed)
+        if all(x in h for x in needed):
+            days[d] += ALL_BONUS
     # Streak counts days you showed up. One missed day is allowed, two in a row ends it.
     streak, misses, day = 0, 0, date.today()
     if not log.get(day.isoformat()):
@@ -108,11 +122,12 @@ def refresh():
     done = data["log"].get(chosen_date(), [])
     for name, var in checks.items():
         var.set(name in done)
+        boxes[name].config(state="normal" if applies(name, chosen_date()) else "disabled")
     summarize(data)
     status.set(f"{data['balance']:g} points  |  streak: {data['streak']} days")
 
 def save():
-    data["log"][chosen_date()] = [n for n, v in checks.items() if v.get()]
+    data["log"][chosen_date()] = [n for n, v in checks.items() if v.get() and applies(n, chosen_date())]
     publish("Habit check-in")
 
 def buy(name, cost):
@@ -153,6 +168,7 @@ data = load()
 sync_anki(data)
 which, status = tk.IntVar(value=0), tk.StringVar()
 checks = {name: tk.BooleanVar() for name in HABITS}
+boxes = {}
 
 def add(widget):
     widget.pack(anchor="w", padx=20, pady=3)
@@ -169,10 +185,11 @@ for text, value in (("Today", 0), ("Yesterday", 1)):
 for group, names in GROUPS.items():
     add(tk.Label(root, text=f"> {group.upper()}", fg=CYAN, font=("Consolas", 12, "bold")))
     for name in names:
-        add(tk.Checkbutton(root, text=f"{LABELS.get(name, name)}  -  {CUES[name]}", variable=checks[name]))
+        boxes[name] = tk.Checkbutton(root, text=f"{LABELS.get(name, name)}  -  {CUES[name]}", variable=checks[name])
+        add(boxes[name])
 add(tk.Button(root, text="[ SAVE AND PUBLISH ]", command=save, bg=PINK, fg=BG, font=("Consolas", 12, "bold")))
 add(tk.Label(root, justify="left", fg="#6f9f7f", font=("Consolas", 9), text=(
-    "Foods are worth 0.5 point, other habits 1 point.\n"
+    "Foods are worth 0.5 point, car night 2, others 1.\n"
     f"Bonus: tick all {len(HABITS)} in one day for {ALL_BONUS} extra points.\n"
     "Streak: counts days with at least one habit. One missed day is OK,\n"
     "but two in a row resets it. The streak gives no extra points.")))

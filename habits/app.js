@@ -10,7 +10,18 @@ const HABITS = [
   { name: "Ate a bean", short: "Bean", group: "Food", color: "#c45a7a", pts: 0.5 },
   { name: "Ate a berry", short: "Berry", group: "Food", color: "#7b6cf0", pts: 0.5 },
   { name: "Studied Japanese", short: "Japanese", group: "Mind", color: "#4d9fe8", pts: 1 },
+  { name: "Took vitamins", label: "Vitamins", short: "Vitamins", group: "Body", color: "#2fc6c0", pts: 1 },
+  { name: "Moved the car", label: "Move the car", short: "Move car", group: "Body", color: "#ff5c7a", pts: 2 },
 ];
+function applies(name, day) {
+  if (name === "Moved the car") {
+    const t = new Date(`${day}T12:00:00Z`);
+    t.setUTCDate(t.getUTCDate() + 1);
+    const n = t.getUTCDate();
+    return t.getUTCDay() === 4 && ((n >= 8 && n <= 14) || (n >= 22 && n <= 28));
+  }
+  return name !== "Took vitamins" || day >= "2027-01-01";
+}
 
 const GROUPS = [
   {
@@ -153,7 +164,9 @@ function renderAll(data) {
   // 1. Flower Garden (current month)
   const items = HABITS.map(h => {
     const count = monthDates.filter(d => (data.log[d] || []).includes(h.name)).length;
-    return { ...h, count, totalPossible: daysInMonth, share: Math.min(1, count / Math.max(1, daysInMonth)) };
+    let total = 0;
+    for (let n = 1; n <= daysInMonth; n++) if (applies(h.name, `${currentMonth}-${String(n).padStart(2, "0")}`)) total++;
+    return { ...h, count, totalPossible: total, share: Math.min(1, count / Math.max(1, total)) };
   });
 
   const baseY = 205;
@@ -163,15 +176,20 @@ function renderAll(data) {
     <rect y="${baseY}" width="880" height="55" fill="#3a291d"/>
     <line x1="0" y1="${baseY}" x2="880" y2="${baseY}" stroke="#5b4331" stroke-width="2"/>`;
 
+  [0, 25, 50, 75, 100].forEach(p => {
+    const gy = baseY - 18 - p * 1.18;
+    fHtml += `<line x1="38" y1="${gy}" x2="880" y2="${gy}" stroke="#3a4a63" stroke-dasharray="3 4"/><text x="34" y="${gy + 4}" text-anchor="end" font-size="12" fill="#b8c4d6">${p}%</text>`;
+  });
+
   items.forEach((item, i) => {
-    const x = 44 + i * 79;
+    const x = 72 + i * (790 / (items.length - 1));
     const pct = Math.round(item.share * 100);
     const stage = item.share === 0 ? "Seed" : item.share < 0.25 ? "Sprout" : item.share < 0.48 ? "Bud" : item.share < 0.65 ? "Bloom" : item.share < 0.80 ? "Double Bloom" : "Triple Bloom";
     fHtml += `<g class="flower-item" style="cursor:pointer" data-label="${item.name}" data-info="${item.count}/${item.totalPossible} days (${pct}%) · ${stage}">
       <title>${item.name}: ${item.count}/${item.totalPossible} days (${stage})</title>
       ${drawFlower(x, baseY, item.share, item.color)}
-      <text x="${x}" y="${baseY + 22}" text-anchor="middle" font-size="11" font-weight="600" fill="#d7dee8" font-family="-apple-system,sans-serif">${item.short}</text>
-      <text x="${x}" y="${baseY + 38}" text-anchor="middle" font-size="10" fill="#8a96a8" font-family="-apple-system,sans-serif">${item.count}d</text>
+      ${item.short.split(/[ \/]/).map((w, k) => `<text x="${x}" y="${baseY + 18 + k * 14}" text-anchor="middle" font-size="12" fill="#eef2f8">${w}</text>`).join("")}
+      <text x="${x}" y="${baseY + 50}" text-anchor="middle" font-size="11" fill="#9fb0c8">${item.count}d</text>
     </g>`;
   });
   $("flowers-svg").innerHTML = fHtml;
