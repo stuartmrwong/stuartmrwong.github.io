@@ -78,8 +78,12 @@
     "2027-01-01": [
       "Brushed teeth (AM)",
       "Did PT",
+      "Exercised",
+      "Ate a vegetable",
       "Ate a fruit",
       "Ate a whole grain",
+      "Ate a nut",
+      "Ate a bean",
       "Ate a berry",
       "Studied Japanese",
       "Took vitamins"
@@ -94,9 +98,9 @@
     "2026-12-29": 18.0,
     "2026-12-30": 18.0,
     "2026-12-31": 18.0,
-    "2027-01-01": 5.5
+    "2027-01-01": 8.0
   },
-  "balance": 91.5,
+  "balance": 94.0,
   "streak": 8,
   "prizes": {
     "Small toy": 100,
@@ -675,16 +679,16 @@
       268
     ],
     "2027-01-01": [
-      11.4,
-      89
+      27.7,
+      187
     ]
   },
   "anki_cards": {
-    "New": 8219,
-    "Learning": 283,
-    "Relearning": 20,
-    "Young": 1183,
-    "Mature": 1698,
+    "New": 8214,
+    "Learning": 279,
+    "Relearning": 21,
+    "Young": 1138,
+    "Mature": 1751,
     "Suspended": 21
   }
 }
