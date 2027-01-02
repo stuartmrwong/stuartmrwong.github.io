@@ -274,3 +274,21 @@ button.chip { font-size: 14px; padding: 5px 11px; }
 .star { font-size: 13px; }
 .car { width: 100%; background: #c81e3a; color: #fff; border-radius: 6px; padding: 2px 4px; font-size: 13px; font-weight: 800; }
 #cal-pies { font-size: 14px; gap: 5px; }
+
+.dot { display: inline-block; width: 13px; height: 13px; border-radius: 50%; border: 2px solid var(--c); vertical-align: middle; }
+.dot.on { background: var(--c); }
+.dot.off { opacity: 0.6; }
+.day { min-height: 62px; padding: 4px; }
+.day-head { font-size: 13px; }
+.star, .car { font-size: 11px; }
+.anki-key { margin: 8px auto; border-collapse: collapse; text-align: left; }
+.anki-key td { padding: 2px 6px; }
+.anki-key .num { text-align: right; font-variant-numeric: tabular-nums; }
+.auras { display: flex; flex-wrap: wrap; gap: 14px; margin: 10px 0 18px; }
+.aura { position: relative; width: 104px; text-align: center; font-size: 12px; font-weight: 600; }
+.aura .icon { display: grid; place-items: center; width: 64px; height: 64px; margin: 0 auto 6px; font-size: 34px; border-radius: 8px; border: 3px solid; background: radial-gradient(circle at 35% 30%, #56627a, #0b0e14 75%); }
+.good .icon { border-color: #ffd100; box-shadow: 0 0 10px #ffd10088; }
+.bad .icon { border-color: #d11a1a; box-shadow: 0 0 10px #d11a1a88; }
+.tip { display: none; position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%); width: 200px; padding: 8px; background: #0b0e1a; border: 1px solid #8a8f9c; border-radius: 6px; font-weight: 400; z-index: 5; }
+.tip b { display: block; color: #ffd100; }
+.aura:hover .tip, .aura:focus .tip { display: block; }

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Habit Garden — stuartmrwong.com/habits</title>
-  <link rel="stylesheet" href="habits.css?v=7">
+  <link rel="stylesheet" href="habits.css?v=8">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap">
 </head>
@@ -38,6 +38,7 @@
         <button id="tab-audit" class="tab-btn active" type="button">📅 Audit</button>
         <button id="tab-garden" class="tab-btn" type="button">🌸 Flowers</button>
         <button id="tab-anki" class="tab-btn" type="button">🧠 Anki</button>
+        <button id="tab-status" class="tab-btn" type="button">⚔️ Status</button>
       </div>
       <div class="live-badge">
         <span class="dot"></span>
@@ -123,6 +124,11 @@
       </div>
     </section>
 
+    <section id="section-status" class="card" hidden>
+      <h2>Buffs</h2><div class="auras"><div class="aura good" tabindex="0"><span class="icon" aria-hidden="true">💰</span><span class="aname">Lives Below Means</span><span class="tip"><b>Lives Below Means</b>Gold builds up over time.</span></div><div class="aura good" tabindex="0"><span class="icon" aria-hidden="true">🎓</span><span class="aname">Educated</span><span class="tip"><b>Educated</b>Wisdom increased.</span></div><div class="aura good" tabindex="0"><span class="icon" aria-hidden="true">🏋️</span><span class="aname">Home Gym</span><span class="tip"><b>Home Gym</b>Travel time to training: none.</span></div></div>
+      <h2>Debuffs</h2><div class="auras"><div class="aura bad" tabindex="0"><span class="icon" aria-hidden="true">🌙</span><span class="aname">Crooked Path</span><span class="tip"><b>Crooked Path</b>The road bends in unexpected places.</span></div><div class="aura bad" tabindex="0"><span class="icon" aria-hidden="true">🛡️</span><span class="aname">Warped Armor</span><span class="tip"><b>Warped Armor</b>The fit is not quite even.</span></div><div class="aura bad" tabindex="0"><span class="icon" aria-hidden="true">🌫️</span><span class="aname">Restless Spirit</span><span class="tip"><b>Restless Spirit</b>The campfire never feels quite warm enough.</span></div><div class="aura bad" tabindex="0"><span class="icon" aria-hidden="true">🌩️</span><span class="aname">Gathering Storm</span><span class="tip"><b>Gathering Storm</b>Clouds that follow the traveler.</span></div><div class="aura bad" tabindex="0"><span class="icon" aria-hidden="true">🔮</span><span class="aname">Echoing Rune</span><span class="tip"><b>Echoing Rune</b>Its call repeats.</span></div><div class="aura bad" tabindex="0"><span class="icon" aria-hidden="true">🧿</span><span class="aname">Ancestral Curse</span><span class="tip"><b>Ancestral Curse</b>An heirloom nobody asked for.</span></div><div class="aura bad" tabindex="0"><span class="icon" aria-hidden="true">🪨</span><span class="aname">Brittle Foundation</span><span class="tip"><b>Brittle Foundation</b>Build it up, stone by stone.</span></div></div>
+    </section>
+
     <section id="section-shop" hidden class="card" style="margin-top: 20px;">
       <div class="card-head compact">
         <div class="title-row">
@@ -139,8 +145,8 @@
     </footer>
   </div>
 
-  <script src="app.js?v=7"></script>
-  <script src="anki.js?v=3"></script>
-  <script src="calendar.js?v=7"></script>
+  <script src="app.js?v=8"></script>
+  <script src="anki.js?v=8"></script>
+  <script src="calendar.js?v=8"></script>
 </body>
 </html>

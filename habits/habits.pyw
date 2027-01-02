@@ -10,7 +10,7 @@ HABITS = ["Brushed teeth (AM)", "Brushed teeth (PM)", "Did PT", "Exercised", "At
           "Ate a fruit", "Ate a whole grain", "Ate a nut", "Ate a bean",
           "Ate a berry", "Studied Japanese",
           "Took vitamins", "Moved the car"]
-GROUPS = {"Body": HABITS[:4] + HABITS[11:], "Food": HABITS[4:10], "Mind": HABITS[10:]}
+GROUPS = {"Body": HABITS[:4] + HABITS[11:], "Food": HABITS[4:10], "Mind": HABITS[10:11]}
 CUES = dict(zip(HABITS, [
     "after I get out of bed", "after dinner", "whenever I'm in the kitchen",
     "after I change out of work clothes", "with lunch", "with breakfast",

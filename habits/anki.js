@@ -1,6 +1,6 @@
 (() => {
   const el = (id) => document.getElementById(id);
-  const tabs = ["garden", "audit", "anki"];
+  const tabs = ["garden", "audit", "anki", "status"];
 
   tabs.forEach((tab) => el(`tab-${tab}`).addEventListener("click", () => {
     tabs.forEach((other) => {
@@ -37,9 +37,9 @@
       const share = total ? (n / total) * 100 : 0;
       rings += `<circle cx="100" cy="100" r="70" fill="none" stroke="${colors[name]}" stroke-width="34" pathLength="100" stroke-dasharray="${share} ${100 - share}" stroke-dashoffset="${-used}" transform="rotate(-90 100 100)"><title>${name}: ${n}</title></circle>`;
       used += share;
-      key += `<li><span style="color:${colors[name]}">■</span> ${name}: <strong>${n}</strong> (${share.toFixed(1)}%)</li>`;
+      key += `<tr><td style="color:${colors[name]}">■</td><td>${name}</td><td class="num">${n}</td><td class="num">${share.toFixed(1)}%</td></tr>`;
     }
-    return `<svg viewBox="0 0 200 200" width="200">${rings}<text x="100" y="105" text-anchor="middle" fill="#d7dee8" font-size="18">${total} cards</text></svg><ul style="list-style:none;padding:0">${key}</ul>`;
+    return `<svg viewBox="0 0 200 200" width="200">${rings}<text x="100" y="105" text-anchor="middle" fill="#d7dee8" font-size="18">${total} cards</text></svg><table class="anki-key">${key}</table>`;
   }
 
   fetch("data.json", { cache: "no-store" })
