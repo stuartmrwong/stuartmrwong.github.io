@@ -81,7 +81,8 @@
       "Ate a fruit",
       "Ate a whole grain",
       "Ate a berry",
-      "Studied Japanese"
+      "Studied Japanese",
+      "Took vitamins"
     ]
   },
   "bought": [],
@@ -93,9 +94,9 @@
     "2026-12-29": 18.0,
     "2026-12-30": 18.0,
     "2026-12-31": 18.0,
-    "2027-01-01": 4.5
+    "2027-01-01": 5.5
   },
-  "balance": 90.5,
+  "balance": 91.5,
   "streak": 8,
   "prizes": {
     "Small toy": 100,
@@ -674,16 +675,16 @@
       268
     ],
     "2027-01-01": [
-      0.4,
-      2
+      11.4,
+      89
     ]
   },
   "anki_cards": {
-    "New": 8222,
-    "Learning": 285,
+    "New": 8219,
+    "Learning": 283,
     "Relearning": 20,
-    "Young": 1212,
-    "Mature": 1664,
+    "Young": 1183,
+    "Mature": 1698,
     "Suspended": 21
   }
 }
